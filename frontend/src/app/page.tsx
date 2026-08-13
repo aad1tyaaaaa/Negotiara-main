@@ -46,7 +46,7 @@ export default function LandingPage() {
         <div className="absolute inset-0 bg-black/60 shadow-[inset_0_0_100px_rgba(0,0,0,0.8)]" />
       </div>
 
-      <div className="relative z-10 flex flex-col min-h-screen">
+      <div className="relative z-10 flex flex-col min-h-screen" style={{ zoom: 0.8 }}>
         {/* Navigation */}
         <nav className="flex items-center justify-between px-6 py-8 md:px-12 lg:px-24">
           <Link href="/" className="flex items-center gap-3 group cursor-pointer">
@@ -65,18 +65,22 @@ export default function LandingPage() {
           </div>
         </nav>
 
-        {/* Hero Section */}
-        <main className="px-6 pt-12 pb-24 md:px-12 lg:px-24">
-          <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-12 shadow-2xl backdrop-blur-md"
+        {/* Hero Section: Video Background Layer */}
+        <main className="relative min-h-screen flex flex-col items-center justify-center px-6 py-12 md:px-12 lg:px-24 overflow-hidden">
+          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-full object-cover opacity-100"
             >
-              <div className="w-2 h-2 rounded-full bg-[#FFB800] animate-pulse" />
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/80">Autonomous Logistics Engine</span>
-            </motion.div>
+              <source src="/landing-page.mp4" type="video/mp4" />
+            </video>
+            <div className="absolute inset-0 bg-black/20" />
+          </div>
 
+          <div className="relative z-10 max-w-7xl mx-auto flex flex-col items-center text-center">
             <motion.h1
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -92,7 +96,7 @@ export default function LandingPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="max-w-2xl text-white/50 text-xl font-bold tracking-tight mb-16 leading-relaxed"
+              className="max-w-2xl text-white text-xl font-bold tracking-tight mb-16 leading-relaxed"
             >
               Secure the best possible rates at machine speed. Negotiara deploys autonomous agents to execute complex B2B negotiations in seconds, not days.
             </motion.p>

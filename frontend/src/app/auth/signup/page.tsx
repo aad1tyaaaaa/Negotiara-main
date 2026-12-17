@@ -11,7 +11,7 @@ export default function SignupPage() {
     return (
         <div className="min-h-screen flex flex-col items-center justify-center p-6 gap-8 relative overflow-hidden bg-background">
             <Link href="/" className="absolute top-4 left-4 sm:top-8 sm:left-8 z-10">
-                <Button variant="ghost" className="gap-2 text-muted-foreground hover:text-primary uppercase font-bold text-xs tracking-widest">
+                <Button variant="ghost" className="min-h-11 gap-2 text-muted-foreground hover:text-primary uppercase font-bold text-xs tracking-widest">
                     <ArrowLeft className="w-4 h-4" />
                     BACK TO HOME
                 </Button>
@@ -38,7 +38,7 @@ export default function SignupPage() {
 
             <p className="text-muted-foreground text-sm font-medium">
                 ALREADY HAVE AN ACCOUNT?{" "}
-                <Link href="/auth/login" className="text-primary font-bold hover:underline transition-all">
+                <Link href="/auth/login" className="inline-flex min-h-11 items-center text-primary font-bold hover:underline transition-all">
                     SIGN IN HERE
                 </Link>
             </p>

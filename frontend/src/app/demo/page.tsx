@@ -128,7 +128,7 @@ export default function DemoPage() {
     };
 
     return (
-        <div className="min-h-screen bg-black text-foreground pb-20 relative">
+        <div className="min-h-screen bg-black text-foreground pb-20 relative overflow-x-hidden">
 
             {/* Tour Overlay Backdrop — only blur the background when NOT showing a mockup step */}
             {isTourActive && (
@@ -150,7 +150,7 @@ export default function DemoPage() {
                             </div>
                         </div>
                         <div className="flex items-center justify-between mt-2 pt-4 border-t border-white/10">
-                            <button onClick={skipTour} className="text-xs font-bold uppercase tracking-widest text-white/40 hover:text-white transition-colors">
+                            <button onClick={skipTour} className="-m-2 min-h-11 p-2 text-xs font-bold uppercase tracking-widest text-white/40 hover:text-white transition-colors">
                                 Skip Tour
                             </button>
                             <Button onClick={nextTourStep} className="bg-primary text-black hover:bg-primary/90 font-bold px-6 py-2 rounded-full flex items-center gap-2">
@@ -176,8 +176,15 @@ export default function DemoPage() {
                         transition={{ duration: 0.35 }}
                         className="relative z-10 px-6 md:px-12 lg:px-24 py-12 max-w-[1400px] mx-auto"
                     >
-                        {currentTourStep.id === "shipper-dashboard" && <ShipperDashboardMockup />}
-                        {currentTourStep.id === "mission-params" && <MissionParamsMockup />}
+                        {/* The mockups are desktop screenshots of the product, so
+                            they do not reflow. On a phone they scroll inside this
+                            box instead of dragging the whole page sideways. */}
+                        <div className="-mx-6 overflow-x-auto px-6 md:mx-0 md:overflow-visible md:px-0">
+                            <div className="min-w-[680px] md:min-w-0">
+                                {currentTourStep.id === "shipper-dashboard" && <ShipperDashboardMockup />}
+                                {currentTourStep.id === "mission-params" && <MissionParamsMockup />}
+                            </div>
+                        </div>
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -185,14 +192,14 @@ export default function DemoPage() {
             {/* Header Area — hidden during mockup tour steps */}
             <div className={`py-8 px-6 md:px-12 lg:px-24 transition-all duration-500 ${showMockupView ? 'opacity-0 pointer-events-none absolute' : isTourActive ? 'opacity-40' : 'opacity-100'}`}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
-                    <div className="flex items-start gap-6">
+                    <div className="flex items-start gap-4 md:gap-6">
                         <Link href="/" className="mt-1">
                             <div className="w-12 h-12 rounded-full glass border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all">
                                 <ArrowLeft className="w-5 h-5 text-white" />
                             </div>
                         </Link>
                         <div>
-                            <div className="flex items-center gap-3 mb-3">
+                            <div className="flex flex-wrap items-center gap-2 md:gap-3 mb-3">
                                 <div className="px-3 py-1 rounded-md bg-white/5 border border-white/10">
                                     <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Session-Demo-683s</span>
                                 </div>

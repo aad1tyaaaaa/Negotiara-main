@@ -30,7 +30,7 @@ const buttonVariants = cva(
             size: {
                 // Optimized for 110% visibility (18px font-size)
                 default: "h-auto py-[0.6em] px-[1.3em] text-[18px] rounded-[0.4em]",
-                sm: "h-9 px-4 text-[14px] rounded-[0.3em] border-[2px] shadow-[0.08em_0.08em_0px_0px_rgba(0,0,0,1)]",
+                sm: "h-11 px-4 text-[14px] rounded-[0.3em] border-[2px] shadow-[0.08em_0.08em_0px_0px_rgba(0,0,0,1)]",
                 lg: "h-16 px-12 text-[22px] rounded-[0.5em] border-[4px]",
                 icon: "h-12 w-12 text-[18px]",
             },

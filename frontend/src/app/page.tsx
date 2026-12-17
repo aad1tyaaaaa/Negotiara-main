@@ -46,7 +46,7 @@ export default function LandingPage() {
         <div className="absolute inset-0 bg-black/60 shadow-[inset_0_0_100px_rgba(0,0,0,0.8)]" />
       </div>
 
-      <div className="relative z-10 flex flex-col min-h-screen" style={{ zoom: 0.8 }}>
+      <div className="zoom-shell relative z-10 flex flex-col min-h-screen">
         {/* Navigation */}
         <nav className="flex items-center justify-between px-6 py-8 md:px-12 lg:px-24">
           <Link href="/" className="flex items-center gap-3 group cursor-pointer">
@@ -221,9 +221,9 @@ export default function LandingPage() {
               <span className="font-black text-sm tracking-widest text-white italic uppercase">NEGOTIARA © 2024</span>
             </div>
 
-            <div className="flex gap-12">
+            <div className="flex flex-wrap gap-x-8 gap-y-1 sm:gap-12">
               {['Terms', 'Privacy', 'Security'].map((item) => (
-                <Link key={item} href="#" className="text-[10px] font-black uppercase tracking-[0.3em] text-white/20 hover:text-primary transition-colors">
+                <Link key={item} href="#" className="inline-flex min-h-11 items-center text-xs font-black uppercase tracking-[0.3em] text-white/20 hover:text-primary transition-colors">
                   {item}
                 </Link>
               ))}

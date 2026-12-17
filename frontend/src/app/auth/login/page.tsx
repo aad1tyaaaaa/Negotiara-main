@@ -38,7 +38,7 @@ export default function LoginPage() {
                     SECURED LOGIN GATEWAY // PROTOCOL_V4.2
                 </p>
                 <div className="mt-4 text-center lg:text-right">
-                    <Link href="/auth/signup" className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline transition-all">
+                    <Link href="/auth/signup" className="inline-flex min-h-11 items-center justify-center text-xs font-black uppercase tracking-widest text-primary hover:underline transition-all">
                         DON'T HAVE AN ACCOUNT? INITIALIZE NEW OPERATOR
                     </Link>
                 </div>

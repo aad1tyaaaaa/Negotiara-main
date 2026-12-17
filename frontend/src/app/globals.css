@@ -42,7 +42,6 @@
   }
 
   body {
-    zoom: 1.1;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -52,6 +51,32 @@
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* The 110% enlargement was `zoom: 1.1` on body. On a 375px phone that
+     spent 10% of the viewport, leaving ~341px to lay out in, and because
+     zoom rescales the whole box model it also desynchronised every CSS
+     pixel value in the codebase from what actually rendered: `h-11`, a
+     44px touch target, measured 39px. Applied from `md` up only, so the
+     desktop look is unchanged and phones get their full width back. */
+  @media (min-width: 768px) {
+    body {
+      zoom: 1.1;
+    }
+  }
+
+  /* The landing page carried a second, nested `zoom: 0.8` inline on its
+     content wrapper. With body at 1.1 the net scale was 0.88, so a 44px
+     touch target rendered 39px and 12px type rendered 10.6px. Both zooms
+     are now desktop-only: on a phone the page renders at its true sizes. */
+  .zoom-shell {
+    zoom: 1;
+  }
+
+  @media (min-width: 768px) {
+    .zoom-shell {
+      zoom: 0.8;
+    }
   }
 
   h1,

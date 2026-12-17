@@ -346,8 +346,8 @@ export default function NewNegotiationPage() {
                 {/* Header */}
                 <div className="px-6 sm:px-8 py-6 border-b border-white/5">
                     <div className="flex items-center justify-between mb-6">
-                        <Link href="/dashboard/shipper" className="inline-flex items-center gap-3">
-                            <Button variant="ghost" size="icon" className="w-9 h-9 rounded-full border border-border bg-secondary hover:text-primary">
+                        <Link href="/dashboard/shipper" className="inline-flex min-h-11 items-center gap-3">
+                            <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full border border-border bg-secondary hover:text-primary">
                                 <ArrowLeft className="w-4 h-4 text-primary" />
                             </Button>
                             <span className="text-[10px] uppercase font-black tracking-[0.3em] text-muted-foreground">Return to Command</span>
@@ -389,7 +389,7 @@ export default function NewNegotiationPage() {
                                     <button
                                         type="button"
                                         onClick={() => { if (i <= step) setStep(i) }}
-                                        className={`flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${active ? "bg-primary text-black" : done ? "bg-primary/20 text-primary hover:bg-primary/30 cursor-pointer" : "text-muted-foreground cursor-default"}`}
+                                        className={`flex min-h-11 items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${active ? "bg-primary text-black" : done ? "bg-primary/20 text-primary hover:bg-primary/30 cursor-pointer" : "text-muted-foreground cursor-default"}`}
                                     >
                                         {done ? <CheckCircle className="w-3 h-3" /> : <s.Icon className="w-3 h-3" />}
                                         {s.label}

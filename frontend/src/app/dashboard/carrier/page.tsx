@@ -15,6 +15,9 @@ export default function CarrierDashboard() {
     const { user } = useAuthStore();
     const router = useRouter();
     const [negotiations, setNegotiations] = useState<any[]>([]);
+    /* Same swallow as the shipper dashboard: a failed load rendered as an
+       empty fleet rather than as an error. */
+    const [loadFailed, setLoadFailed] = useState(false);
 
     // Modal State
     const [showModal, setShowModal] = useState(false);
@@ -27,8 +30,14 @@ export default function CarrierDashboard() {
             router.push("/auth/login");
         } else {
             negotiationApi.getHistory()
-                .then((data) => setNegotiations(data))
-                .catch((err) => console.error("Failed to fetch negotiations:", err));
+                .then((data) => {
+                    setNegotiations(data);
+                    setLoadFailed(false);
+                })
+                .catch((err) => {
+                    console.error("Failed to fetch negotiations:", err);
+                    setLoadFailed(true);
+                });
         }
     }, [user, router]);
 
@@ -51,6 +60,15 @@ export default function CarrierDashboard() {
 
     return (
         <div className="py-8 md:py-12 px-4 sm:px-6 md:px-8 xl:px-12 max-w-[1600px] mx-auto space-y-10 bg-background text-foreground">
+            {loadFailed && (
+                <div
+                    role="alert"
+                    className="flex min-h-11 flex-wrap items-center gap-3 rounded-xl border-2 border-red-500/30 bg-red-500/10 p-4 text-xs font-black uppercase tracking-widest text-red-500"
+                >
+                    Could not reach the negotiation service. This is not your
+                    live fleet data.
+                </div>
+            )}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
                 <div>
                     <h1 className="text-5xl md:text-6xl font-display font-black tracking-tighter uppercase italic text-white leading-none">Carrier Dashboard</h1>

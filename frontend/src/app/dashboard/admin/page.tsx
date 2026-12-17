@@ -37,9 +37,9 @@ export default function AdminDashboard() {
                     <h1 className="text-3xl font-display font-bold">Admin Console</h1>
                     <p className="text-muted-foreground">System-wide monitoring and governance.</p>
                 </div>
-                <div className="flex items-center gap-2 bg-white/40 p-1 rounded-2xl border border-white/20">
-                    <Button variant="ghost" className="rounded-xl h-10 gap-2"><Search className="w-4 h-4" /> Global Search</Button>
-                    <Button className="bg-zinc-950 text-white hover:bg-zinc-800 rounded-xl h-10 gap-2"><Lock className="w-4 h-4" /> Access Logs</Button>
+                <div className="flex w-full flex-wrap items-center gap-2 bg-white/40 p-1 rounded-2xl border border-white/20 md:w-auto md:flex-nowrap">
+                    <Button variant="ghost" className="flex-1 rounded-xl h-11 gap-2 md:flex-none"><Search className="w-4 h-4" /> Global Search</Button>
+                    <Button className="flex-1 bg-zinc-950 text-white hover:bg-zinc-800 rounded-xl h-11 gap-2 md:flex-none"><Lock className="w-4 h-4" /> Access Logs</Button>
                 </div>
             </div>
 

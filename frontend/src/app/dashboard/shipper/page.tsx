@@ -23,6 +23,13 @@ export default function ShipperDashboard() {
     const [negotiations, setNegotiations] = useState<any[]>([]);
     const [metrics, setMetrics] = useState<Metrics | null>(null);
     const [metricsLoading, setMetricsLoading] = useState(true);
+    /* A failed request used to be logged and nothing else, so an unreachable
+       backend rendered as a successful empty dashboard: every figure 0 and
+       "no active negotiations found". A shipper with live negotiations was
+       shown that their data had gone. */
+    const [historyFailed, setHistoryFailed] = useState(false);
+    const [metricsFailed, setMetricsFailed] = useState(false);
+    const loadFailed = historyFailed || metricsFailed;
 
     useEffect(() => {
         if (!user || user.role !== "SHIPPER") {
@@ -31,13 +38,25 @@ export default function ShipperDashboard() {
         }
 
         negotiationApi.getHistory()
-            .then((data) => setNegotiations(data))
-            .catch((err) => console.error("Failed to fetch negotiations:", err));
+            .then((data) => {
+                setNegotiations(data);
+                setHistoryFailed(false);
+            })
+            .catch((err) => {
+                console.error("Failed to fetch negotiations:", err);
+                setHistoryFailed(true);
+            });
 
         setMetricsLoading(true);
         negotiationApi.getMetrics()
-            .then((data) => setMetrics(data))
-            .catch((err) => console.error("Failed to fetch metrics:", err))
+            .then((data) => {
+                setMetrics(data);
+                setMetricsFailed(false);
+            })
+            .catch((err) => {
+                console.error("Failed to fetch metrics:", err);
+                setMetricsFailed(true);
+            })
             .finally(() => setMetricsLoading(false));
     }, [user, router]);
 
@@ -57,6 +76,16 @@ export default function ShipperDashboard() {
                     </Button>
                 </Link>
             </div>
+
+            {loadFailed && (
+                <div
+                    role="alert"
+                    className="flex min-h-11 flex-wrap items-center gap-3 rounded-xl border-2 border-red-500/30 bg-red-500/10 p-4 text-xs font-black uppercase tracking-widest text-red-500"
+                >
+                    Could not reach the negotiation service. The figures below
+                    are not your live data.
+                </div>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
                 <StatCard
@@ -91,7 +120,7 @@ export default function ShipperDashboard() {
                     <CardHeader className="p-8 border-b border-border flex flex-row items-center justify-between shrink-0 bg-secondary">
                         <CardTitle className="font-display text-xl font-bold uppercase tracking-tight italic">Active Negotiations</CardTitle>
                         <Link href="/dashboard/shipper">
-                            <Button variant="ghost" className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary">
+                            <Button variant="ghost" className="min-h-11 text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary">
                                 VIEW ALL <ArrowRight className="ml-2 w-4 h-4" />
                             </Button>
                         </Link>
@@ -101,7 +130,7 @@ export default function ShipperDashboard() {
                             {negotiations.length === 0 ? (
                                 <div className="p-8 text-center text-muted-foreground flex flex-col items-center justify-center h-full">
                                     <Ship className="w-8 h-8 mb-4 opacity-50 text-primary" />
-                                    <p className="uppercase text-xs font-bold tracking-[0.2em]">No active negotiations found</p>
+                                    <p className="uppercase text-xs font-bold tracking-[0.2em]">{loadFailed ? "Could not load negotiations" : "No active negotiations found"}</p>
                                 </div>
                             ) : (
                                 negotiations.map((neg) => (
